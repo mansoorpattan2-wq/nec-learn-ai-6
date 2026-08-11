@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --secondary: #14B8A6;
+  --accent: #F59E0B;
+  --bg-light: #F8FAFC;
+  --bg-dark: #0F172A;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-light);
+  color: #0F172A;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dark body {
+  background-color: var(--bg-dark);
+  color: #F8FAFC;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* Material 3 Card Elevation Styles */
+.m3-card {
+  background-color: #ffffff;
+  border-radius: 1.25rem; /* 20px */
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .m3-card {
+  background-color: #1E293B;
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+}
+
+.m3-card-interactive {
+  cursor: pointer;
+}
+
+.m3-card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -4px rgba(79, 70, 229, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.dark .m3-card-interactive:hover {
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.5), 0 0 20px 0 rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.5);
+}
+
+.m3-card-interactive:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Theme Aesthetic Variants */
+
+/* 1. Frosted Glassmorphism Theme */
+.theme-glass .m3-card,
+.theme-glass .glass-panel {
+  background-color: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07) !important;
+}
+
+.dark.theme-glass .m3-card,
+.dark.theme-glass .glass-panel {
+  background-color: rgba(15, 23, 42, 0.65) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37) !important;
+}
+
+/* 2. Professional Executive Theme */
+.theme-professional .m3-card {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.dark.theme-professional .m3-card {
+  background-color: #0f172a !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* 3. Cyber Midnight Theme */
+.theme-cyber .m3-card {
+  background-color: rgba(15, 23, 42, 0.85) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(20, 184, 166, 0.3) !important;
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.15), inset 0 0 15px rgba(79, 70, 229, 0.1) !important;
+}
+
+.dark.theme-cyber .m3-card {
+  background-color: rgba(8, 14, 28, 0.9) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(45, 212, 191, 0.25) !important;
+  box-shadow: 0 0 25px rgba(20, 184, 166, 0.2) !important;
+}
+
+/* 4. Minimal Titanium Theme */
+.theme-minimal .m3-card {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: none !important;
+  border-radius: 1rem !important;
+}
+
+.dark.theme-minimal .m3-card {
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: none !important;
+  border-radius: 1rem !important;
+}
+
+/* AI Shimmer Gradient */
+@keyframes ai-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.animate-ai-pulse {
+  animation: ai-pulse 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Skeleton Loading */
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-box {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+}
+
+.dark .skeleton-box {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 37%, #1e293b 63%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+}

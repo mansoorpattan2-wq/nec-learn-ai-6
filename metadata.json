@@ -1,0 +1,6 @@
+{
+  "name": "NEC Learn AI",
+  "description": "India's most intelligent AI-powered college learning platform for engineering students.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
